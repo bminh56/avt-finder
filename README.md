@@ -74,3 +74,13 @@ Mở `https://TEN-WORKER.TEN-SUBDOMAIN.workers.dev/api/health`. Nếu hoạt đ�
 - Facebook/TikTok có thể chặn truy cập tự động, yêu cầu đăng nhập/CAPTCHA hoặc thay đổi cấu trúc HTML. Vì vậy không đảm bảo lấy được avatar của mọi profile.
 - `config.js` chỉ chứa URL Worker công khai, không chứa token bí mật.
 - Giữ `ALLOWED_ORIGINS` giới hạn đúng domain website của bạn.
+
+
+## Bản sửa lỗi 2.1.0
+
+- Worker đọc thẻ `meta` ổn định hơn, không phụ thuộc thứ tự `property` và `content`.
+- Bổ sung một số định dạng JSON avatar thường gặp.
+- TikTok thử endpoint oEmbed công khai trước khi phân tích HTML profile.
+- Thông báo lỗi Facebook rõ hơn khi Facebook trả về trang đăng nhập/xác minh.
+
+Lưu ý: Facebook thường chặn request từ máy chủ hoặc yêu cầu đăng nhập. Không có cách đảm bảo lấy avatar của mọi tài khoản Facebook công khai chỉ bằng GitHub Pages + Worker. Bản sửa này cải thiện khả năng đọc dữ liệu công khai, không vượt đăng nhập/CAPTCHA hay quyền riêng tư.
