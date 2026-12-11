@@ -1,3 +1,3 @@
 window.AVATAR_FINDER_CONFIG = {
-  apiBase: "https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev"
+  apiBase: "https://avtfinder.nguyenducbaominh0506.workers.dev"
 };
