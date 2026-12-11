@@ -1,0 +1,9 @@
+name = "avatar-finder-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Thay bằng origin GitHub Pages chính xác, ví dụ:
+# https://TEN-USER.github.io
+# Nếu repo là project page, origin vẫn là https://TEN-USER.github.io
+ALLOWED_ORIGINS = "https://YOUR-GITHUB-USERNAME.github.io"

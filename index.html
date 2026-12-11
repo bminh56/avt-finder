@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101322">
+  <title>Avatar Finder V2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-icon">A</span><span>AVATAR<span class="brand-light">FINDER</span><sup> V2</sup></span></a>
+    <span class="top-note"><i></i> PUBLIC PROFILE LOOKUP</span>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow"><span></span> SOCIAL PROFILE TOOL / VERSION 2</div>
+    <h1>Tìm avatar.<br><em>Trong một chạm.</em></h1>
+    <p class="subtitle">Tra cứu ảnh đại diện Facebook và TikTok. Nhanh gọn, không cần đăng nhập tài khoản mạng xã hội.</p>
+  </section>
+
+  <section class="workspace">
+    <div class="panel">
+      <div class="panel-heading">
+        <div><div class="section-kicker">01 / NỀN TẢNG</div><h2>Bạn muốn tìm ai?</h2></div>
+        <span class="lock">V2 · MULTI SOURCE</span>
+      </div>
+      <div class="platforms" role="tablist" aria-label="Nền tảng">
+        <button class="platform active" data-platform="facebook" role="tab" aria-selected="true"><span class="platform-logo fb">f</span><span><b>Facebook</b><small>Profile URL</small></span><span class="check">✓</span></button>
+        <button class="platform" data-platform="tiktok" role="tab" aria-selected="false"><span class="platform-logo tt">♪</span><span><b>TikTok</b><small>Profile URL</small></span><span class="check">✓</span></button>
+      </div>
+
+      <form id="lookup-form">
+        <label id="input-label" for="lookup-input">LINK PROFILE FACEBOOK</label>
+        <div class="input-wrap"><span class="input-symbol" id="input-symbol">↗</span><input id="lookup-input" autocomplete="off" spellcheck="false" placeholder="https://www.facebook.com/username" required><button type="button" class="clear" id="clear-btn">×</button></div>
+        <p class="hint" id="hint">Dán đường dẫn trang cá nhân Facebook công khai.</p>
+        <div class="options">
+          <div><label for="size-select">KÍCH THƯỚC ẢNH</label><select id="size-select"><option value="256">256 × 256</option><option value="512">512 × 512</option><option value="1024" selected>1024 × 1024</option></select></div>
+          <label class="check-option"><input type="checkbox" id="remember-check" checked> Lưu lịch sử trên máy</label>
+        </div>
+        <button class="submit" id="submit-btn" type="submit"><span id="submit-text">TÌM AVATAR</span><span>↗</span></button>
+      </form>
+      <div class="batch">
+        <button class="text-button" id="batch-toggle" type="button">＋ Tra cứu nhiều tài khoản</button>
+        <div id="batch-area" class="hidden">
+          <label for="batch-input">MỖI DÒNG MỘT LINK PROFILE</label>
+          <textarea id="batch-input" rows="4" placeholder="https://www.tiktok.com/@username&#10;https://www.facebook.com/username"></textarea>
+          <button class="action primary" id="batch-run" type="button">Tra cứu danh sách</button>
+          <p class="hint">Danh sách sẽ được xử lý lần lượt để tránh gửi quá nhiều yêu cầu cùng lúc.</p>
+        </div>
+      </div>
+      <div class="notice"><span>ⓘ</span><p>Chỉ tra cứu avatar công khai hoặc thông tin mà API cho phép truy cập. Không yêu cầu mật khẩu tài khoản.</p></div>
+    </div>
+
+    <div class="result-panel">
+      <div class="result-head"><div><div class="section-kicker">02 / KẾT QUẢ</div><h2>Avatar preview</h2></div><span class="result-status" id="status">WAITING</span></div>
+      <div class="empty-state" id="empty-state"><div class="avatar-placeholder"><span>?</span><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div></div><b>Chưa có kết quả</b><p>Chọn nền tảng và nhập thông tin<br>để bắt đầu tra cứu.</p></div>
+      <div class="profile-result hidden" id="profile-result">
+        <div class="avatar-frame"><img id="avatar-img" alt="Ảnh đại diện tài khoản"></div>
+        <h3 id="profile-name">—</h3><p id="profile-handle" class="handle"></p>
+        <span class="source-tag" id="source-tag"></span>
+        <div class="result-actions">
+          <a class="action primary" id="download-btn" href="#" target="_blank" rel="noopener">↓ Tải / mở ảnh</a>
+          <button class="action" id="copy-btn" type="button">▣ Sao chép URL</button>
+          <button class="action" id="open-btn" type="button">↗ Mở ảnh</button>
+        </div>
+      </div>
+      <div class="error-box hidden" id="error-box"><span>!</span><div><b>Không thể lấy avatar</b><p id="error-message"></p></div></div>
+      <div id="batch-results" class="batch-results hidden"></div>
+    </div>
+  </section>
+
+  <section class="history-panel">
+    <div class="history-heading"><div><div class="section-kicker">03 / LOCAL HISTORY</div><h2>Lịch sử tra cứu</h2></div><button class="text-button danger" id="clear-history" type="button">Xóa lịch sử</button></div>
+    <div id="history-list" class="history-list"><p class="history-empty">Chưa có lịch sử tra cứu trên thiết bị này.</p></div>
+  </section>
+  <footer><span>AVATAR FINDER <b>·</b> 2.0.0</span><span>Lịch sử lưu trên trình duyệt của bạn</span></footer>
+</main>
+<script src="./config.js"></script>
+<script src="./app.js" defer></script>
+</body></html>
